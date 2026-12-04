@@ -23,9 +23,9 @@
     "ReleaseTime": "2024-11-17_19-05-27"
   },
   "windows-cli": {
-    "Version": "2026-11-24.00-55-08.0.c68fe80",
-    "URL": "https://github.com/lomosw/lomosw.github.io/releases/download/lomod-windows-cli-2026-11-24.00-55-08.0.c68fe80/lomorage-windows-amd64-2026-11-24.00-55-08.0.c68fe80.zip",
-    "SHA256": "9c1cfcd466a6f06ee6ee95538eb79bd4a0cfdfc5510c8948bc4ad2bd5505ba25"
+    "Version": "2026-12-04.00-58-15.0.ca08bdf",
+    "URL": "https://github.com/lomosw/lomosw.github.io/releases/download/lomod-windows-cli-2026-12-04.00-58-15.0.ca08bdf/lomorage-windows-amd64-2026-12-04.00-58-15.0.ca08bdf.zip",
+    "SHA256": "ed8681e8cdbe4b007b071ac2a1fbe48718b7f37cffa366a33b147ad1bda7aed8"
   },
   "macos-cli-arm64": {
     "Version": "2026-12-02.10-20-26.0.aca8685",
