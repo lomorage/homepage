@@ -110,7 +110,8 @@ function homeStructuredData(lang) {
     organization,
     {'@type':'WebSite','@id':`${siteUrl}/#website`,url:siteUrl+'/',name:'Lomorage',inLanguage:zh ? 'zh-CN' : 'en',publisher:{'@id':`${siteUrl}/#organization`}},
     {'@type':'SoftwareApplication',name:'Lomorage',applicationCategory:'MultimediaApplication',operatingSystem:'Windows, macOS, Linux, iOS, Android',description:copy[lang].description,url:siteUrl+(zh ? '/zh/' : '/'),image:`${siteUrl}/img/home/coast.jpg`,publisher:{'@id':`${siteUrl}/#organization`},
-      offers:[{'@type':'Offer',name:zh ? '桌面端' : 'Desktop app',price:'0',priceCurrency:'USD'},{'@type':'Offer',name:zh ? '手机 App（一次性购买）' : 'Phone app (one-time purchase)',price:'1.99',priceCurrency:'USD'}]}
+      offers:[{'@type':'Offer',name:zh ? '桌面端' : 'Desktop app',price:'0',priceCurrency:'USD'},{'@type':'Offer',name:zh ? '手机 App（一次性购买）' : 'Phone app (one-time purchase)',price:'1.99',priceCurrency:'USD'}]},
+    {'@type':'FAQPage',mainEntity:(copy[lang].faqs || []).map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))}
   ]});
 }
 function qrSvg(url) {
@@ -236,6 +237,36 @@ export function build() {
   write('/.nojekyll','');
   write('/404.html',env.render('page.njk',{...context('en','/404.html','Page not found','This page could not be found.',[],{noindex:true}),content:'<p>The page may have moved. <a href="/">Return home</a> or <a href="/blog/">browse the journal</a>.</p>'}));
   write('/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
+  write('/llms.txt', `# Lomorage
+
+> Lomorage backs up iPhone and Android photos and videos, in original quality, to your own computer or NAS at home. No cloud subscription, no monthly fee. The desktop/server app is free; the phone app is a one-time purchase. Photos never leave your home network unless you enable remote access.
+
+Key facts:
+- Self-hosted Google Photos / iCloud alternative for families; the server runs on Windows, macOS, Linux, Raspberry Pi, Synology and other NAS devices.
+- Phone apps for iOS and Android with automatic Wi-Fi backup; original files, no compression.
+- Multiple family members, each with their own library, on one home server.
+- Open-source server components on GitHub: https://github.com/lomorage
+- Pricing: desktop app free; phone app one-time purchase, no subscription ever. Current store prices: see the download section.
+- Made by WTAO LLC. Support: support@lomorage.com
+
+## Docs
+- [Installation guide](${siteUrl}/docs/Installation/): server and phone app setup for every platform
+- [FAQ](${siteUrl}/faq/): pricing, privacy, backup behavior
+- [Compare](${siteUrl}/compare/): Lomorage vs Immich, PhotoPrism, Google Photos, iCloud
+
+## Guides
+- [Google Photos alternative](${siteUrl}/blog/2026/11/24/google-photos-alternative/)
+- [Back up iPhone photos without iCloud](${siteUrl}/blog/2026/11/24/backup-iphone-photos-without-icloud/)
+- [iCloud storage full: what to do](${siteUrl}/blog/2026/11/25/icloud-storage-full/)
+- [Photo backup for parents](${siteUrl}/blog/2026/11/25/photo-backup-for-parents/)
+- [Back up Android photos to a computer](${siteUrl}/blog/2026/11/24/backup-android-photos-to-computer/)
+- [Free up phone storage](${siteUrl}/blog/2026/11/24/free-up-phone-storage/)
+- [3-2-1 backup for family photos](${siteUrl}/blog/2026/11/24/321-backup-family-photos/)
+
+## Optional
+- [Blog](${siteUrl}/blog/)
+- [中文站](${siteUrl}/zh/)
+`);
   const sitemapEntry = url => {
     const {translations=[], lastmod=''} = sitemapInfo.get(url) || {};
     const en = translations.find(t=>t.lang==='en');
