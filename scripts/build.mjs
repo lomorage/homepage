@@ -131,6 +131,7 @@ export function build() {
   const pages = files(path.join(root,'content')).filter(file => file.endsWith('.md') && !path.basename(file).startsWith('_index')).map(readPage).filter(page => !page.draft);
   const docs = ['en','zh'].flatMap(lang => files(path.join(root,'docs-content',lang,'docs')).filter(file => file.endsWith('.md')).map(file => readDocPage(file,lang)));
   const urls = new Set();
+  const taxonomyUrls = [];
   const sitemapInfo = new Map();
   function renderPage(url, lang, title, html, translations=[], description='', extra={}) {
     if (!extra.noindex) {
@@ -161,8 +162,9 @@ export function build() {
       lang==='zh'?'Lomorage 博客：不用 iCloud 备份 iPhone 照片、自建 Google 相册替代方案、家庭照片 3-2-1 备份、手机空间清理和 NAS/树莓派私有相册教程。':'Lomorage journal: back up iPhone and Android photos without iCloud, self-hosted Google Photos alternatives, the 3-2-1 rule for family photos, and NAS or Raspberry Pi guides.');
     for (const taxonomy of ['tags','categories']) {
       const terms = [...new Set(posts.flatMap(p=>p[taxonomy] || []))].sort();
+      taxonomyUrls.push(`${prefix}/${taxonomy}/`);
       renderPage(`${prefix}/${taxonomy}/`,lang,taxonomy==='tags'?(lang==='zh'?'标签':'Tags'):(lang==='zh'?'分类':'Categories'),`<ul>${terms.map(term=>`<li><a href="${prefix}/${taxonomy}/${encodeURI(slug(term))}/">${escape(term)}</a></li>`).join('')}</ul>`,[],'',{noindex:true});
-      for (const term of terms) renderPage(`${prefix}/${taxonomy}/${slug(term)}/`,lang,term,cards(posts.filter(p=>(p[taxonomy]||[]).includes(term))),[],lang==='zh'?`Lomorage 博客中关于「${term}」的文章与教程。`:`Lomorage articles and guides about ${term}.`,{noindex:true});
+      for (const term of terms) { taxonomyUrls.push(`${prefix}/${taxonomy}/${slug(term)}/`); renderPage(`${prefix}/${taxonomy}/${slug(term)}/`,lang,term,cards(posts.filter(p=>(p[taxonomy]||[]).includes(term))),[],lang==='zh'?`Lomorage 博客中关于「${term}」的文章与教程。`:`Lomorage articles and guides about ${term}.`,{noindex:true}); }
     }
     const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Lomorage</title><link>${siteUrl}${prefix}/blog/</link><description>${escape(copy[lang].footerTagline)}</description>${posts.map(p=>`<item><title>${escape(p.title)}</title><link>${siteUrl}${p.url}</link><guid>${siteUrl}${p.url}</guid><pubDate>${new Date(p.date+'T00:00:00Z').toUTCString()}</pubDate><description>${escape(p.description)}</description></item>`).join('')}</channel></rss>`;
     write(prefix+'/index.xml',feed);write(prefix+'/blog/index.xml',feed);
@@ -192,7 +194,7 @@ export function build() {
   }
   for (const page of docs) renderDoc(page);
   const redirect = url => `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${url}"><link rel="canonical" href="${siteUrl}${url}"><title>Lomorage</title><a href="${url}">Continue to Lomorage</a></html>`;
-  for (const url of urls) {
+  for (const url of [...urls, ...taxonomyUrls]) {
     if (/^\/(zh\/)?(blog\/|(?:tags|categories)\/[^/]+\/)$/.test(url)) write(url+'page/1/',redirect(encodeURI(url)));
   }
   write('/en/',redirect('/'));
@@ -225,8 +227,8 @@ export function build() {
   // Dead taxonomy terms from the Hugo era.
   for (const term of ['openwrt','hugo','ddns','theme','golang','programming','ipsum']) write(`/tags/${term}/`, redirect('/blog/'));
   write('/categories/programming/', redirect('/blog/'));
-  for (const term of ['新冠病毒','树莓派','冗余备份','安卓平板','u盘','看板']) write(`/zh/tags/${term}/`, redirect('/zh/blog/'));
-  write('/zh/categories/容器/', redirect('/zh/blog/'));
+  for (const term of ['新冠病毒','树莓派','冗余备份','安卓平板','u盘','看板']) write(`/tags/${term}/`, redirect(`/zh/tags/${encodeURI(term)}/`));
+  write('/categories/容器/', redirect('/zh/categories/' + encodeURI('容器') + '/'));
   // Target of the setup QR code a fresh Lomorage server shows (lomo-backend
   // handler/setup.go). Phones with LomoMobile open it in the app through
   // /.well-known/; others land here to install the app. Not in the sitemap.
