@@ -48,7 +48,7 @@ test('migrated downloads match their recorded checksums and release updates stay
     if(asset.path.endsWith('.zip'))assert.equal(bytes.subarray(0,2).toString(),'PK');
   }
   const release=JSON.parse(fs.readFileSync(path.join(output,'release.json'),'utf8'));
-  for(const key of ['darwin','windows','android'])assert.equal(release[key],undefined);
+  for(const key of ['darwin','windows','android','lomod'])assert.equal(release[key],undefined);
   for(const key of ['windows-cli','macos-cli-arm64','macos-cli-amd64'])assert.match(release[key].SHA256,/^[0-9a-f]{64}$/i);
 });
 test('historical article URLs and FAQ heading anchors survive migration',()=>{
