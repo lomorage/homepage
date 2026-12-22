@@ -8,26 +8,12 @@ weight: 2
 
 您可以在安卓手机上安装新版 LomoMobile。
 
-## 更新信息：（**2023/01/08**）
-
-更多请查看 [Lomorage Github](https://github.com/lomorage/lomo-android-apk-release)
-
 ## 下载
 
-**请 从 Google Play Store 或者本官网下载最新 APK。**
-
-**欢迎提供反馈，我们会不断更新我们的软件，点击下面的图标下载最新中文版**
+**请从 Google Play 下载。**
 
 <p align="center">
 <a href="https://play.google.com/store/apps/details?id=com.wtao.lomo"><img alt="在 Google Play 下载 LomoMobile" src="/img/installation/app-store-google.svg" width="220"></a>
-
-
-<p align="center">
-<a href="https://github.com/lomorage/lomo-android-apk-release/releases">从GitHub下载</a>
-<!--
- &nbsp;
-<a href=""><img alt="Get it on Google Play" src="/img/installation/app-store-google.svg" width="220"></a>
--->
 </p>
 
 ## 快速使用介绍视频

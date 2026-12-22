@@ -14,13 +14,6 @@ You can install the new LomoMobile app on an Android phone.
 
 <p align="center">
 <a href="https://play.google.com/store/apps/details?id=com.wtao.lomo"><img alt="Get LomoMobile on Google Play" src="/img/installation/app-store-google.svg" width="220"></a>
-
-<p align="center">
-<a href="https://github.com/lomorage/lomo-android-apk-release/releases">Download from github release page</a>
-<!--
- &nbsp;
-<a href=""><img alt="Get it on Google Play" src="/img/installation/app-store-google.svg" width="220"></a>
--->
 </p>
 
 After launching Lomorage, it will take a few minutes to import all your photos and videos on phone in the first time.
