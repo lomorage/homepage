@@ -190,7 +190,12 @@ export function build() {
         {'@type':'ListItem',position:3,name:p.title,item:siteUrl+p.url}]},
       ...(p.faq ? [{'@type':'FAQPage',mainEntity:p.faq.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))}] : [])
     ]});
-    renderPage(p.url,p.lang,p.title,p.html,translations,p.description,{ogType:'article',ogImage:image,published:p.date,modified:p.updated,structuredData,
+    const stale = p.date < '2025-01-01' && p.updated < '2025-01-01'
+      ? (p.lang === 'zh'
+        ? `<p style="border-left:3px solid #d97706;padding:8px 12px;background:rgba(217,119,6,.08);border-radius:4px">本文写于 ${p.date.slice(0,4)} 年，部分步骤和界面可能已变化。最新安装与使用方法见<a href="/zh/docs/Installation/">官方文档</a>，新文章见<a href="/zh/blog/">博客</a>。</p>`
+        : `<p style="border-left:3px solid #d97706;padding:8px 12px;background:rgba(217,119,6,.08);border-radius:4px">This guide was written in ${p.date.slice(0,4)}; some steps and screens may have changed. See the <a href="/docs/Installation/">current installation docs</a> and <a href="/blog/">newer guides</a>.</p>`)
+      : '';
+    renderPage(p.url,p.lang,p.title,stale+p.html,translations,p.description,{ogType:'article',ogImage:image,published:p.date,modified:p.updated,structuredData,
       article:{date:p.date,updated:p.updated !== p.date ? p.updated : '',tags,related,blogUrl:`${prefix}/blog/`}});
   }
   for (const page of docs) renderDoc(page);

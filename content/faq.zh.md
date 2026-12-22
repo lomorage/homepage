@@ -123,7 +123,7 @@ iOS支持，您可以在手机上选择已经备份的照片保存到本地，�
 
 ## 无法更新Linux服务?
 
-Debian安装包的源从"lomorage.github.io"更改到了"lomoware.lomorage.com"，请相应的修改"/etc/apt/sources.list.d/lomoware.list"。
+Linux 安装包由 lomoware.lomorage.com 提供。如果升级时出现软件源或签名错误，按[更新指南](/zh/docs/Usage/Update/)的最新步骤刷新仓库密钥和源列表。
 
 ---
 
