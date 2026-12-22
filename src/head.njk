@@ -12,4 +12,32 @@
 <link rel="stylesheet" href="/css/brand.css">
 {% if isDocs %}<link rel="stylesheet" href="/css/docs.css">{% endif %}
 {% if structuredData %}<script type="application/ld+json">{{ structuredData | safe }}</script>{% endif %}
+<!-- Google Analytics 4 (WTAO Websites) + conversion events -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6T3BNE1S5T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6T3BNE1S5T');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.href || '';
+    var store = null;
+    if (href.indexOf('play.google.com') !== -1) store = 'google_play';
+    else if (href.indexOf('apps.apple.com') !== -1) store = 'app_store';
+    else if (href.indexOf('microsoft.com') !== -1 && href.indexOf('store') !== -1) store = 'microsoft_store';
+    if (store) {
+      gtag('event', 'store_click', {store: store, link_url: href, link_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname});
+    } else if (/\.(exe|dmg|zip|msi)(\?|$)/i.test(href) || href.indexOf('/download') !== -1) {
+      gtag('event', 'download_click', {link_url: href, link_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname});
+    }
+  });
+  document.addEventListener('copy', function () {
+    var text = String(window.getSelection() || '');
+    if (text.indexOf('install.ps1') !== -1 || text.indexOf('install.sh') !== -1) {
+      gtag('event', 'install_command_copy', {platform: text.indexOf('install.ps1') !== -1 ? 'windows' : 'mac', page_path: location.pathname});
+    }
+  });
+</script>
 </head>
