@@ -133,8 +133,10 @@ export function build() {
   const urls = new Set();
   const sitemapInfo = new Map();
   function renderPage(url, lang, title, html, translations=[], description='', extra={}) {
-    urls.add(url);
-    sitemapInfo.set(url, {translations, lastmod:extra.modified || ''});
+    if (!extra.noindex) {
+      urls.add(url);
+      sitemapInfo.set(url, {translations, lastmod:extra.modified || ''});
+    }
     write(url, env.render('page.njk', {...context(lang,url,title,description || copy[lang].description,translations,extra), content:html}));
   }
   function renderDoc(page) {
@@ -159,8 +161,8 @@ export function build() {
       lang==='zh'?'Lomorage 博客：不用 iCloud 备份 iPhone 照片、自建 Google 相册替代方案、家庭照片 3-2-1 备份、手机空间清理和 NAS/树莓派私有相册教程。':'Lomorage journal: back up iPhone and Android photos without iCloud, self-hosted Google Photos alternatives, the 3-2-1 rule for family photos, and NAS or Raspberry Pi guides.');
     for (const taxonomy of ['tags','categories']) {
       const terms = [...new Set(posts.flatMap(p=>p[taxonomy] || []))].sort();
-      renderPage(`${prefix}/${taxonomy}/`,lang,taxonomy==='tags'?(lang==='zh'?'标签':'Tags'):(lang==='zh'?'分类':'Categories'),`<ul>${terms.map(term=>`<li><a href="${prefix}/${taxonomy}/${encodeURI(slug(term))}/">${escape(term)}</a></li>`).join('')}</ul>`);
-      for (const term of terms) renderPage(`${prefix}/${taxonomy}/${slug(term)}/`,lang,term,cards(posts.filter(p=>(p[taxonomy]||[]).includes(term))),[],lang==='zh'?`Lomorage 博客中关于「${term}」的文章与教程。`:`Lomorage articles and guides about ${term}.`);
+      renderPage(`${prefix}/${taxonomy}/`,lang,taxonomy==='tags'?(lang==='zh'?'标签':'Tags'):(lang==='zh'?'分类':'Categories'),`<ul>${terms.map(term=>`<li><a href="${prefix}/${taxonomy}/${encodeURI(slug(term))}/">${escape(term)}</a></li>`).join('')}</ul>`,[],'',{noindex:true});
+      for (const term of terms) renderPage(`${prefix}/${taxonomy}/${slug(term)}/`,lang,term,cards(posts.filter(p=>(p[taxonomy]||[]).includes(term))),[],lang==='zh'?`Lomorage 博客中关于「${term}」的文章与教程。`:`Lomorage articles and guides about ${term}.`,{noindex:true});
     }
     const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Lomorage</title><link>${siteUrl}${prefix}/blog/</link><description>${escape(copy[lang].footerTagline)}</description>${posts.map(p=>`<item><title>${escape(p.title)}</title><link>${siteUrl}${p.url}</link><guid>${siteUrl}${p.url}</guid><pubDate>${new Date(p.date+'T00:00:00Z').toUTCString()}</pubDate><description>${escape(p.description)}</description></item>`).join('')}</channel></rss>`;
     write(prefix+'/index.xml',feed);write(prefix+'/blog/index.xml',feed);
@@ -196,12 +198,41 @@ export function build() {
   write('/en/',redirect('/'));
   write('/download/',redirect('/#download'));
   write('/zh/download/',redirect('/zh/#download'));
+  // Legacy Hugo-era URLs still linked/indexed (Search Console 404 report).
+  const legacyRedirects = {
+    '/installation/':'/docs/Installation/',
+    '/installation-android/':'/docs/Installation/lomorage-client/installation-android/',
+    '/installation-ios/':'/docs/Installation/lomorage-client/installation-ios/',
+    '/installation-web/':'/docs/Installation/lomorage-client/installation-web/',
+    '/installation-win/':'/docs/Installation/lomorage-service/installation-win/',
+    '/installation-osx/':'/docs/Installation/lomorage-service/installation-osx/',
+    '/installation-armbian/':'/docs/Installation/lomorage-service/installation-armbian/',
+    '/installation-pi/':'/docs/Installation/lomorage-service/installation-raspbian/',
+    '/install-frame/':'/docs/Installation/lomo-frame/',
+    '/features/':'/',
+    '/buy/':'/#download',
+    '/support/':'/contact/',
+    '/external-access/':'/docs/Usage/external-access/',
+    '/es/':'/',
+    '/blog/2020/04/17/ddns/':'/blog/',
+    '/zh/blog/2021/08/29/lomorage_win_faq/':'/zh/faq/',
+  };
+  for (const [from, to] of Object.entries(legacyRedirects)) {
+    write(from, redirect(to));
+    if (!from.startsWith('/zh/') && to.startsWith('/docs/')) write('/zh' + from, redirect('/zh' + to));
+    if (from === '/features/' || from === '/buy/') write('/zh' + from, redirect('/zh/' + to.slice(1)));
+  }
+  // Dead taxonomy terms from the Hugo era.
+  for (const term of ['openwrt','hugo','ddns','theme','golang','programming','ipsum']) write(`/tags/${term}/`, redirect('/blog/'));
+  write('/categories/programming/', redirect('/blog/'));
+  for (const term of ['新冠病毒','树莓派','冗余备份','安卓平板','u盘','看板']) write(`/zh/tags/${term}/`, redirect('/zh/blog/'));
+  write('/zh/categories/容器/', redirect('/zh/blog/'));
   // Target of the setup QR code a fresh Lomorage server shows (lomo-backend
   // handler/setup.go). Phones with LomoMobile open it in the app through
   // /.well-known/; others land here to install the app. Not in the sitemap.
   write('/s/',env.render('connect.njk',{c:connect,downloads}));
   write('/.nojekyll','');
-  write('/404.html',env.render('page.njk',{...context('en','/404.html','Page not found','This page could not be found.'),content:'<p>The page may have moved. <a href="/">Return home</a> or <a href="/blog/">browse the journal</a>.</p>'}));
+  write('/404.html',env.render('page.njk',{...context('en','/404.html','Page not found','This page could not be found.',[],{noindex:true}),content:'<p>The page may have moved. <a href="/">Return home</a> or <a href="/blog/">browse the journal</a>.</p>'}));
   write('/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
   const sitemapEntry = url => {
     const {translations=[], lastmod=''} = sitemapInfo.get(url) || {};
