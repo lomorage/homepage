@@ -27,7 +27,7 @@ The Lomorage desktop app is free and the phone app is a one-time purchase with n
 |  15 GB |          |              | Free             |              |           |
 |  50 GB |          | $ 11.88      |                  |              |           |
 | 100 GB |          |              | $ 19.99          | $ 19.99      | $ 23.88   |
-| 200 GB |          | $ 35.88      | $ 29.99          |              |           |
+| 200 GB |          | $ 35.88      |                  |              |           |
 | 500 GB | $ 33.52  |              |                  |              |           |
 |   1 TB | $ 42.89  |              |                  | $ 59.99      | $ 69.99   |
 |   2 TB | $ 47.53  | $ 119.88     | $ 99.99          | $ 119.98     |           |
@@ -36,6 +36,8 @@ The Lomorage desktop app is free and the phone app is a one-time purchase with n
 |   6 TB | $ 95.02  |              |                  | $ 359.94     | $ 99.99 (1 TB/person) |
 |   8 TB | $ 115.02 |              |                  | $ 479.92     |           |
 {{</table>}}
+
+Prices checked Dec 6, 2026
 
 Since Lomorage users will use their own hard drive, according to the research published [here](https://www.prosofteng.com/blog/how-long-do-hard-drives-last), 
 
