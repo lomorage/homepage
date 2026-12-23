@@ -21,10 +21,23 @@ test('both static homepages render translated content and native FAQ controls',(
     assert.ok(!/href="[^"\s]+\.(?:msi|dmg)/i.test(page));
   }
 });
+test('Spanish homepage renders translated copy, downloads, language links and sitemap entry',()=>{
+  const page=html('/es/');
+  assert.ok(page.includes('<html lang="es">'));
+  assert.ok(page.includes('La vida pasa rápido.'));
+  assert.ok(page.includes('href="/" lang="en"'));
+  assert.ok(page.includes('href="/zh/" lang="zh"'));
+  assert.ok(page.includes('href="/es/" lang="es"'));
+  assert.ok(page.includes('href="https://play.google.com/store/apps/details?id=com.wtao.lomo"'));
+  assert.ok(fs.readFileSync(path.join(output,'sitemap.xml'),'utf8').includes('hreflang="es"'));
+  assert.ok(!fs.existsSync(path.join(output,'es','blog','index.html')));
+});
 test('new install commands, app links and QR codes are available without the old domain',()=>{
   const source=JSON.parse(fs.readFileSync(new URL('../data/downloads.json',import.meta.url),'utf8'));
-  for(const lang of ['en','zh']){
-    const page=html(lang==='zh'?'/zh/':'/');
+  source.es=JSON.parse(fs.readFileSync(new URL('../data/downloads.es.json',import.meta.url),'utf8'));
+  source.es.platforms=source.es.platforms.map((platform,index)=>({...source.en.platforms[index],...platform}));
+  for(const lang of ['en','zh','es']){
+    const page=html(lang==='zh'?'/zh/':lang==='es'?'/es/':'/');
     for(const platform of source[lang].platforms){
       assert.ok(page.includes(`id="command-${platform.id}"`));
       assert.ok(platform.command.includes('https://lomorage.com/'));
@@ -62,7 +75,7 @@ test('historical article URLs and FAQ heading anchors survive migration',()=>{
   assert.ok(html('/zh/tags/树莓派/page/1/').includes('http-equiv="refresh"'));
 });
 test('all homepage assets, anchors and local navigation links resolve',()=>{
-  for(const url of ['/','/zh/']){
+  for(const url of ['/','/zh/','/es/']){
     const page=html(url);
     for(const match of page.matchAll(/(?:href|src)="([^"]+)"/g)){
       const href=match[1];
@@ -75,7 +88,7 @@ test('all homepage assets, anchors and local navigation links resolve',()=>{
   }
 });
 test('language pairs, custom domain, discovery and error pages are generated',()=>{
-  assert.ok(html('/zh/blog/2022/02/11/photoprism/').includes('href="/blog/2022/02/11/photoprism/" lang="en"'));
+  assert.ok(html('/zh/').includes('href="/es/" lang="es"'));
   assert.ok(result.pages.filter(p=>p.isBlog).length>=20);
   assert.equal(fs.readFileSync(path.join(output,'CNAME'),'utf8').trim(),'lomorage.com');
   for(const file of ['sitemap.xml','robots.txt','index.xml','zh/index.xml','404.html'])assert.ok(fs.existsSync(path.join(output,file)));
