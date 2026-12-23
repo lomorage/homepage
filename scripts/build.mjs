@@ -10,7 +10,10 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const output = path.join(root, 'dist');
 const siteUrl = 'https://lomorage.com';
 const copy = JSON.parse(fs.readFileSync(path.join(root, 'data/home.json'), 'utf8'));
+copy.es = {...copy.en, ...JSON.parse(fs.readFileSync(path.join(root, 'data/home.es.json'), 'utf8'))};
 const downloads = JSON.parse(fs.readFileSync(path.join(root, 'data/downloads.json'), 'utf8'));
+downloads.es = {...downloads.en, ...JSON.parse(fs.readFileSync(path.join(root, 'data/downloads.es.json'), 'utf8'))};
+downloads.es.platforms = downloads.es.platforms.map((platform, index) => ({...downloads.en.platforms[index], ...platform}));
 const docsNavigation = JSON.parse(fs.readFileSync(path.join(root, 'data/docs.json'), 'utf8'));
 const connect = JSON.parse(fs.readFileSync(path.join(root, 'data/connect.json'), 'utf8'));
 const env = nunjucks.configure(path.join(root, 'src'), { autoescape: true, throwOnUndefined: true });
@@ -97,7 +100,7 @@ function write(url, content) {
   fs.writeFileSync(target, content);
 }
 function context(lang, url, title, description, translations=[], extra={}) {
-  const homeUrl = lang === 'zh' ? '/zh/' : '/';
+  const homeUrl = lang === 'zh' ? '/zh/' : lang === 'es' ? '/es/' : '/';
   const other = translations.find(item => item.lang !== lang);
   const xDefault = translations.length > 1 ? translations.find(item => item.lang === 'en')?.url || '' : '';
   return {lang, d:downloads[lang], t:{...copy[lang], languageUrl:other ? other.url.replace(siteUrl,'') : copy[lang].languageUrl}, pageTitle:title, pageDescription:clip(description), canonical:siteUrl+url, homeUrl, siteUrl, year:new Date().getFullYear(), translations, xDefault,
@@ -106,10 +109,12 @@ function context(lang, url, title, description, translations=[], extra={}) {
 const organization = {'@type':'Organization','@id':`${siteUrl}/#organization`,name:'Lomorage',url:siteUrl+'/',logo:`${siteUrl}/img/brand/memory-embrace-256.png`,sameAs:['https://github.com/lomorage']};
 function homeStructuredData(lang) {
   const zh = lang === 'zh';
+  const language = lang === 'zh' ? 'zh-CN' : lang === 'es' ? 'es' : 'en';
+  const homeUrl = `${siteUrl}${lang === 'zh' ? '/zh/' : lang === 'es' ? '/es/' : '/'}`;
   return jsonLd({'@context':'https://schema.org','@graph':[
     organization,
-    {'@type':'WebSite','@id':`${siteUrl}/#website`,url:siteUrl+'/',name:'Lomorage',inLanguage:zh ? 'zh-CN' : 'en',publisher:{'@id':`${siteUrl}/#organization`}},
-    {'@type':'SoftwareApplication',name:'Lomorage',applicationCategory:'MultimediaApplication',operatingSystem:'Windows, macOS, Linux, iOS, Android',description:copy[lang].description,url:siteUrl+(zh ? '/zh/' : '/'),image:`${siteUrl}/img/home/coast.jpg`,publisher:{'@id':`${siteUrl}/#organization`},
+    {'@type':'WebSite','@id':`${siteUrl}/#website`,url:homeUrl,name:'Lomorage',inLanguage:language,publisher:{'@id':`${siteUrl}/#organization`}},
+    {'@type':'SoftwareApplication',name:'Lomorage',applicationCategory:'MultimediaApplication',operatingSystem:'Windows, macOS, Linux, iOS, Android',description:copy[lang].description,url:homeUrl,image:`${siteUrl}/img/home/coast.jpg`,publisher:{'@id':`${siteUrl}/#organization`},
       offers:[{'@type':'Offer',name:zh ? '桌面端' : 'Desktop app',price:'0',priceCurrency:'USD'},{'@type':'Offer',name:zh ? '手机 App（一次性购买）' : 'Phone app (one-time purchase)',price:'1.99',priceCurrency:'USD'}]},
     {'@type':'FAQPage',mainEntity:(copy[lang].faqs || []).map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))}
   ]});
@@ -148,15 +153,16 @@ export function build() {
     sitemapInfo.set(page.url, {translations, lastmod:''});
     write(page.url, env.render('docs.njk', {...context(page.lang,page.url,page.title,page.summary || copy[page.lang].description,translations), content:page.html, docsNav:docsNavigation[page.lang], headings, isDocs:true}));
   }
-  const homeTranslations = [{lang:'en',url:siteUrl+'/'},{lang:'zh',url:siteUrl+'/zh/'}];
-  for (const lang of ['en','zh']) {
-    const prefix = lang === 'zh' ? '/zh' : '';
+  const homeTranslations = [{lang:'en',url:siteUrl+'/'},{lang:'zh',url:siteUrl+'/zh/'},{lang:'es',url:siteUrl+'/es/'}];
+  for (const lang of ['en','zh','es']) {
+    const prefix = lang === 'zh' ? '/zh' : lang === 'es' ? '/es' : '';
     const url = prefix + '/';
     write(`/img/download/ios-${lang}.svg`,qrSvg(downloads[lang].iosUrl));
     write(`/img/download/android-${lang}.svg`,qrSvg(downloads[lang].androidUrl));
     sitemapInfo.set(url, {translations:homeTranslations, lastmod:''});
     write(url, env.render('home.njk',context(lang,url,copy[lang].title,copy[lang].description,homeTranslations,{structuredData:homeStructuredData(lang)})));
     urls.add(url);
+    if (lang === 'es') continue; // Spanish is the homepage language for now; avoid publishing empty translated sections.
     const posts = pages.filter(p=>p.lang===lang && p.isBlog).sort((a,b)=>b.date.localeCompare(a.date));
     const cards = list => `<div class="article-list">${list.map(p=>`<article><time datetime="${escape(p.date)}">${escape(p.date)}</time><h2><a href="${escape(p.url)}">${escape(p.title)}</a></h2><p>${escape(p.summary)}</p><a class="text-link" href="${escape(p.url)}">${lang==='zh'?'阅读全文':'Read the story'} →</a></article>`).join('')}</div>`;
     renderPage(prefix+'/blog/',lang,lang==='zh'?'博客':'Journal',cards(posts),[{lang:'en',url:siteUrl+'/blog/'},{lang:'zh',url:siteUrl+'/zh/blog/'}],
@@ -221,7 +227,6 @@ export function build() {
     '/buy/':'/#download',
     '/support/':'/contact/',
     '/external-access/':'/docs/Usage/external-access/',
-    '/es/':'/',
     '/blog/2020/04/17/ddns/':'/blog/',
     '/zh/blog/2021/08/29/lomorage_win_faq/':'/zh/faq/',
   };
@@ -281,7 +286,7 @@ Key facts:
     return `<url><loc>${siteUrl}${escape(encodeURI(url))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${alternates}</url>`;
   };
   write('/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${[...urls].map(sitemapEntry).join('')}</urlset>`);
-  console.log(`Built ${urls.size} pages, ${pages.filter(p=>p.isBlog).length} articles, ${docs.length} docs and both languages. No Hugo required.`);
+  console.log(`Built ${urls.size} pages, ${pages.filter(p=>p.isBlog).length} articles, ${docs.length} docs and three homepage languages. No Hugo required.`);
   return {urls:[...urls],pages,docs};
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) build();
