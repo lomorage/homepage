@@ -5,13 +5,13 @@
     "SHA256": "9722667302000dac01776bf9d6a1f960c1ef203704fdac34acaa7353d5473054"
   },
   "macos-cli-arm64": {
-    "Version": "2026-12-22.06-46-57.0.ba94b6b",
-    "URL": "https://github.com/lomosw/lomosw.github.io/releases/download/lomod-macos-cli-2026-12-22.06-46-57.0.ba94b6b/lomorage-macos-arm64-2026-12-22.06-46-57.0.ba94b6b.tar.gz",
-    "SHA256": "d04235c66725323b2f2ae61399d718f38b95642fea90adca65b9b530e6e722a7"
+    "Version": "2026-12-22.17-06-23.0.bcdfb1c",
+    "URL": "https://github.com/lomosw/lomosw.github.io/releases/download/lomod-macos-cli-2026-12-22.17-06-23.0.bcdfb1c/lomorage-macos-arm64-2026-12-22.17-06-23.0.bcdfb1c.tar.gz",
+    "SHA256": "c9951befe07dd7963c884e822f683ea2bec918fc2e839af97c3c08b4055d964b"
   },
   "macos-cli-amd64": {
-    "Version": "2026-12-22.06-55-51.0.ba94b6b",
-    "URL": "https://github.com/lomosw/lomosw.github.io/releases/download/lomod-macos-cli-2026-12-22.06-46-57.0.ba94b6b/lomorage-macos-amd64-2026-12-22.06-55-51.0.ba94b6b.tar.gz",
-    "SHA256": "106b3ed92f3c6ce94e4de94299e54f3d26869d15ce97b290efd716cbe107aa95"
+    "Version": "2026-12-22.17-13-01.0.bcdfb1c",
+    "URL": "https://github.com/lomosw/lomosw.github.io/releases/download/lomod-macos-cli-2026-12-22.17-06-23.0.bcdfb1c/lomorage-macos-amd64-2026-12-22.17-13-01.0.bcdfb1c.tar.gz",
+    "SHA256": "f582ed15ca081757e64ab84c4806c6ec5b8e880548a0d1e351c19ef7a7f7f7e9"
   }
 }
