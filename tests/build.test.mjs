@@ -203,3 +203,10 @@ test('homepage structured data and sitemap alternates support search engines',()
   assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
   assert.ok(sitemap.includes('<loc>https://lomorage.com/blog/2026/11/24/google-photos-alternative/</loc><lastmod>2026-11-24</lastmod><xhtml:link rel="alternate" hreflang="en"'));
 });
+test('taxonomy pages are noindex and stay out of the sitemap',()=>{
+  const sitemap=fs.readFileSync(path.join(output,'sitemap.xml'),'utf8');
+  assert.ok(!sitemap.includes('/tags/'));
+  assert.ok(!sitemap.includes('/categories/'));
+  for(const url of ['/tags/','/categories/','/zh/tags/','/zh/categories/'])
+    assert.ok(html(url).includes('<meta name="robots" content="noindex,follow">'),url);
+});
