@@ -54,8 +54,8 @@
     "iosUrl": "https://apps.apple.com/cn/app/lomomobile/id6771038226",
     "androidLabel": "Android 手机",
     "androidButton": "前往 Google Play",
-    "androidNote": "在商店中找到 LomoMobile",
-    "androidUrl": "https://play.google.com/store/apps/details?id=com.wtao.lomo",
+    "androidNote": "免费下载 Lomorage Lite，解锁一次性付费",
+    "androidUrl": "https://play.google.com/store/apps/details?id=com.wtao.lomo.lite",
     "qrAlt": "下载链接二维码",
     "connectTitle": "扫一扫，让照片找到自己的家。",
     "connectSteps": [
@@ -179,9 +179,9 @@
     "iosUrl": "https://apps.apple.com/us/app/lomomobile/id6771038226",
     "androidLabel": "Android phone",
     "androidButton": "Get it on Google Play",
-    "androidNote": "Install the Android app",
-    "androidPriceNote": "$1.99 one-time · no in-app subscription",
-    "androidUrl": "https://play.google.com/store/apps/details?id=com.wtao.lomo",
+    "androidNote": "Free download: Lomorage Lite",
+    "androidPriceNote": "Free to try · one-time unlock · no subscription",
+    "androidUrl": "https://play.google.com/store/apps/details?id=com.wtao.lomo.lite",
     "qrAlt": "Download link QR code",
     "connectTitle": "Scan a code. Give your photos a home.",
     "connectSteps": [
