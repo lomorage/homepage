@@ -47,18 +47,20 @@ No Docker, no server to maintain, no domain or port forwarding. The files land o
 When the phone fills up again, one tap frees the space, because the originals are safe at home. Both parents back up to the same computer, each with their own library. Grandparents too, if you set them up once.
 
 
-## Built for the way new parents actually shoot
 
-Generic backup tools treat your library like files. Baby photos have their own shape:
+## Moments every new parent recognizes
 
-- **Live Photos stay alive.** The three seconds around the first smile are the photo. Lomorage keeps the full Live Photo, not a flattened still, and never recompresses originals to save space.
-- **Both parents, one computer, no forwarding.** Mom's phone and Dad's phone each back up to the same home computer, each in their own library. No more AirDropping each other the good ones, no family-sharing subscription to manage.
-- **Storage-full at 2 a.m. is the enemy.** Babies do not wait for you to delete apps. After backup, one tap frees the phone space, and automatic backup means the space comes back on its own.
-- **Your kid's face is not training data.** Photos go to your disk at home, not to a cloud. AI search by person and scene runs on your phone. Nothing about your child leaves the house.
-- **Zero maintenance, because you have a baby.** No Docker, no database upgrades, no server chores. Install once, scan once, forget it. It even runs fine on the old laptop in the closet.
-- **Grandparents included.** Set them up once and their photos land in their own library on your computer, safe even if their phone is lost.
+**2 a.m., the baby finally smiles in her sleep.** You grab the phone, tap record, and get: "Storage full." By the time you delete three apps, the moment is gone. With Lomorage, backed-up photos free their space automatically, so the phone is ready when the moment is.
 
-That is the difference between a generic photo cloud and a home backup designed around a growing family.
+**The first laugh is a Live Photo.** Not the still frame, the three seconds around it: the wiggle, the sound, the laugh building. Cloud services that "optimize storage" quietly flatten or shrink exactly this. Lomorage keeps the full Live Photo on your disk at home, untouched.
+
+**Dad got the good shot. Mom's phone has the rest.** Now the family library lives in two phones, two clouds, and a chat thread of forwarded copies. With Lomorage both phones back up to the same home computer, each parent in their own library. Nobody forwards anything. Nobody pays for a family plan to see their own kid.
+
+**Grandma's phone falls in the lake.** Her photos of the baby were only on that phone. If she was set up on your Lomorage once, her library is already safe on your computer, and she never had to learn anything new.
+
+**The "your storage is full" email arrives during nap time.** Upgrade again, or spend the nap deleting photos of your own child. That is the subscription trap: the longer you stay, the more it costs to leave. A home copy ends the rent. The disk is yours, the folders are yours, and ten years from now the photos open like any other files.
+
+**And the quiet one:** your child's face, location and daily life never leave your house. No cloud AI scanning the nursery. Search by person and scene runs on your phone. For a lot of parents, that alone is the reason.
 
 ## What it costs
 
