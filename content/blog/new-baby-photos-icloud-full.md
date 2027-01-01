@@ -46,6 +46,20 @@ No Docker, no server to maintain, no domain or port forwarding. The files land o
 
 When the phone fills up again, one tap frees the space, because the originals are safe at home. Both parents back up to the same computer, each with their own library. Grandparents too, if you set them up once.
 
+
+## Built for the way new parents actually shoot
+
+Generic backup tools treat your library like files. Baby photos have their own shape:
+
+- **Live Photos stay alive.** The three seconds around the first smile are the photo. Lomorage keeps the full Live Photo, not a flattened still, and never recompresses originals to save space.
+- **Both parents, one computer, no forwarding.** Mom's phone and Dad's phone each back up to the same home computer, each in their own library. No more AirDropping each other the good ones, no family-sharing subscription to manage.
+- **Storage-full at 2 a.m. is the enemy.** Babies do not wait for you to delete apps. After backup, one tap frees the phone space, and automatic backup means the space comes back on its own.
+- **Your kid's face is not training data.** Photos go to your disk at home, not to a cloud. AI search by person and scene runs on your phone. Nothing about your child leaves the house.
+- **Zero maintenance, because you have a baby.** No Docker, no database upgrades, no server chores. Install once, scan once, forget it. It even runs fine on the old laptop in the closet.
+- **Grandparents included.** Set them up once and their photos land in their own library on your computer, safe even if their phone is lost.
+
+That is the difference between a generic photo cloud and a home backup designed around a growing family.
+
 ## What it costs
 
 The desktop side is free. The phone app is a one-time purchase. No subscription, no storage tiers, no bill that grows with your kid.
