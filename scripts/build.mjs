@@ -225,6 +225,8 @@ export function build() {
     '/install-frame/':'/docs/Installation/lomo-frame/',
     '/features/':'/',
     '/buy/':'/#download',
+    '/alternatives/':'/blog/2026/11/24/google-photos-alternative/',
+    '/alternatives/immich/':'/blog/2026/12/28/immich-alternative-weekend/',
     '/support/':'/contact/',
     '/external-access/':'/docs/Usage/external-access/',
     '/blog/2020/04/17/ddns/':'/blog/',
