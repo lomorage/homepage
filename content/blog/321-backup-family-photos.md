@@ -74,3 +74,7 @@ Options, from simplest to most automated:
 You don't need expensive gear. A computer you already own, two external drives, and the free Lomorage desktop app cover the first two copies. See our [cost comparison](/compare/) for how a home setup compares with yearly cloud fees.
 
 Start with copy one today: [set up Lomorage](/#download), then add a second drive this weekend.
+
+---
+
+**Start your home copy today:** [Download Lomorage](/#download) — free desktop app, one-time phone app, no subscription. New parent with a full iPhone? Read [New Baby, Full iPhone](/blog/2027/01/01/new-baby-photos-icloud-full/).
